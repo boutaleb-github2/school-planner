@@ -1,4 +1,5 @@
 
+//MONGO_URI=mongodb+srv://habib:fWUzqMWHNk04Zxow@cluster0.j6vpepb.mongodb.net/?appName=Cluster0
 const express = require("express");
 require('dotenv').config();
 const cors = require('cors');
@@ -13,6 +14,7 @@ app.use(express.json())
 app.use(cors())
 
 app.use('/api/test', require("./routes/testRoutes"));
+app.use("/api/auth",require("./routes/authRoutes"))
 
 async function startServer(){
     try{
