@@ -1,5 +1,5 @@
 
-//MONGO_URI=mongodb+srv://habib:fWUzqMWHNk04Zxow@cluster0.j6vpepb.mongodb.net/?appName=Cluster0
+
 const express = require("express");
 require('dotenv').config();
 const cors = require('cors');
