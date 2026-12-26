@@ -4,14 +4,17 @@ const express = require("express");
 require('dotenv').config();
 const cors = require('cors');
 const app = express();
-// const dns = require("dns");
-
-// dns.setServers(["8.8.8.8"]);
 
 const PORT = process.env.PORT || 3001;
 const connectBD = require("./config/db")
 app.use(express.json())
 app.use(cors())
+/** avec credentials dans le frontend, cors prend une autorisation explicite 
+app.use(cors({
+    origin: "http://localhost:5173",
+    credentials: true
+}));
+*/
 
 app.use('/api/test', require("./routes/testRoutes"));
 app.use("/api/auth",require("./routes/authRoutes"))
