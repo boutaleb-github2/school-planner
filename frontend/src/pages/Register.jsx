@@ -6,12 +6,9 @@ function Register(){
     const [error, setError] = useState("");
     const [success, setSuccess] = useState("");
 
-    const [formData,setFormData] = useState({
-        firstName:"",
-        lastName:"",
-        email:"",
-        password:""
-    }) 
+    const initalForm = {firstName:"",lastName:"",email:"",password:""}
+    const [formData,setFormData] = useState(initalForm) 
+    
     const handleChange = (e)=>{
         const {name,value} = e.target;
         setFormData((prev)=>({
@@ -46,12 +43,7 @@ function Register(){
                 console.log("erreur, data.message : ",data.message)
             }else{
                 setSuccess(data.message);
-                setFormData({
-                    firstName: "",
-                    lastName: "",
-                    email: "",
-                    password: ""
-                });
+                setFormData(initalForm);
                 console.log("success, data.message : ",data.message)
             }            
         } catch (error) {

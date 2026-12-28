@@ -9,16 +9,11 @@ async function connectBD (){
         await mongoose.connect(process.env.MONGO_URI,{
             dbName: process.env.DB_NAME || "test"
         });
-        console.log("MOngodb connected");
-        console.log("MongoDB connecté");
-console.log("Base utilisée :", mongoose.connection.name)
-
+        console.log("MongoDB connecté", "Base utilisée :", mongoose.connection.name);
     }catch(e){
         console.error("Mongodb error : ",e.message);
         throw e
-
-    }
-    
+    }    
 }
 
 module.exports = connectBD;
