@@ -63,6 +63,19 @@ async function login(req,res){
     if(!isPasswordValid){
         return res.status(401).json({message:"Email ou mot de passe incorrect"})
     }
+// regenration de id de la session 
+await new Promise((resolve, reject) => {
+    req.session.regenerate((err) => {
+        if (err) {
+            reject(err);
+        } else {
+            resolve();
+        }
+    });
+});
+
+req.session.userId = user._id.toString();
+console.log("req.session.userId",req.session.userId,"req.sessionId",req.sessionID)
 
 
 
@@ -81,6 +94,29 @@ async function login(req,res){
 
     }
 }
+async function getMe(req,res){
+    try{
+        const {userId} = req.session;
+        if(!userId){
+           return  res.status(401).json({message:"identifant absent"})
+        }
+        const user = await User.findById(userId);
+        if(!user){
+           return res.status(401).json({message:"user not found !"})
+        }
+        return res.status(200).json({
+            _id:user._id,
+            firstName:user.firstName,
+            lastName:user.lastName,
+            email:user.email,
+        })
 
-module.exports = {login,register}
+    }catch(err){
+        return res.status(500).json({message:"erreur dans recuperation userId dans session"});
+        throw new Error("erreur dans la session",err)
+
+    }
+}
+
+module.exports = {login,register,getMe}
 
